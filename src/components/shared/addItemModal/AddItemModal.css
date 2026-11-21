@@ -1,4 +1,4 @@
-#add-item-form > p, #add-item-form > div {
+/* #add-item-form > p, #add-item-form > div {
   display: flex;
   flex-direction: column;
   font-family: var(--inter-font);
@@ -18,9 +18,9 @@
 #add-item-form input,
 #add-item-form select {
   font-family: var(--inter-font);
-}
+} */
 
-#form-send-button {
+/* #form-send-button {
   color: var(--brand-indigo-deep);
   width: fit-content;
   padding: 7px;
@@ -28,4 +28,4 @@
   background-color: var(--brand-orange);
   border: transparent;
   border-radius: 6px;
-}
+} */

@@ -39,7 +39,7 @@ const AddItemModal = ({ closeModal, endpoint, addItem, children }) => {
                         <X color={'var(--brand-cream)'} />
                     </span>
                 </div>
-                <form id='add-item-form' onSubmit={addItemToServer}>
+                <form id='item-form' onSubmit={addItemToServer}>
                     {children}
                     <p style={{ marginTop: '5px' }}><button className='form-field form-send-button pointer' type='submit'>Add Song</button></p>
                     <p id='form-result' className='form-field' >{result}</p>

@@ -8,8 +8,8 @@ const SongDetailsDialog = props => {
             <div className='flex flex-row align-items-center jst-cnt-spc-between'>
                 <h2 className='h-font font-26px txt-cream uppercas margin-0'>{props.title}</h2>
                 <span className='flex flex-row gap-8px'>
-                    <SquarePen className='pointer' color='var(--brand-cream' />
-                    <Trash className='pointer' color='var(--brand-cream' />
+                    <SquarePen className='pointer' color='var(--brand-cream)' onClick={props.showEdit} />
+                    <Trash className='pointer' color='var(--brand-cream)' onClick={props.showDelete} />
                 </span>
             </div>
             <div className='song-card-dialog align-self-center relative flex flex-column background-indigo'>

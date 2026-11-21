@@ -284,6 +284,44 @@ body img {
   display: block;
 }
 
+/*forms*/
+.form-send-button {
+  color: var(--brand-indigo-deep);
+  width: fit-content;
+  padding: 7px;
+  margin-bottom: 5px;
+  background-color: var(--brand-orange);
+  border: transparent;
+  border-radius: 6px;
+}
+
+.form-field {
+  font-family: var(--inter-font);
+  font-size: 15px;
+}
+
+#item-form > p, #item-form > div {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--inter-font);
+  margin: 0;
+  margin-bottom: 5px;
+}
+
+#item-form label {
+  color: var(--brand-cream);
+}
+
+#item-form select:has(option[value='']:checked),
+#item-form ::placeholder {
+  color: #757575;
+}
+
+#item-form input,
+#item-form select {
+  font-family: var(--inter-font);
+}
+
 /*msc*/
 .border-box {
   box-sizing: border-box;
@@ -327,19 +365,4 @@ body img {
 
 .general-btn-padding {
   padding: 14px;
-}
-
-.form-send-button {
-  color: var(--brand-indigo-deep);
-  width: fit-content;
-  padding: 7px;
-  margin-bottom: 5px;
-  background-color: var(--brand-orange);
-  border: transparent;
-  border-radius: 6px;
-}
-
-.form-field {
-  font-family: var(--inter-font);
-  font-size: 15px;
 }

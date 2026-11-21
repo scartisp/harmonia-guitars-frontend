@@ -15,7 +15,7 @@ const SongCard = props => {
     const toggleShowDialog = () => {
         setShowDialog(!showDialog);
     };
-    
+
     return (
         <div className='song-card relative flex flex-column background-indigo' >
             {playing ?
@@ -43,10 +43,10 @@ const SongCard = props => {
             </div>
             <h4 className='technique-list-title body-txt-font font-12px txt-cream uppercase weight-500'>Techniques </h4>
             <div className='technique-list-div'>
-                {props.techniques.slice(0,3).map((technique) => (
+                {props.techniques.slice(0, 3).map((technique) => (
                     <p key={technique}>{technique}</p>
                 ))}
-                {props.techniques.length > 3 && <Ellipsis  color='var(--brand-cream)'/>}
+                {props.techniques.length > 3 && <Ellipsis color='var(--brand-cream)' />}
             </div>
             <p style={{ paddingInline: '18px' }} className='flex flex-row align-items-center'>
                 <img src={play} />
@@ -56,7 +56,7 @@ const SongCard = props => {
             </p>
             {showDialog &&
                 <SongDialog closeDialog={toggleShowDialog} title={props.title} image={props.image}
-                    artist={props.artist} techniques={props.techniques} ratingCount={props.ratingCount} />}
+                    artist={props.artist} techniques={props.techniques} link={props.videoId} ratingCount={props.ratingCount} genre={props.genre} />}
         </div>
     );
 };

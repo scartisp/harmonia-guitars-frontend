@@ -3,6 +3,7 @@ import { useState } from "react";
 import { X } from "lucide-react";
 
 import SongDetailsDialog from "./detailsDialog/SongDetailsDialog";
+import SongEditDialog from "./editDialog/SongEditDialog";
 
 const SongDialog = props => {
     const [showContent, setShowContent] = useState('details');
@@ -30,8 +31,14 @@ const SongDialog = props => {
                     <SongDetailsDialog
                         title={props.title} image={props.image}
                         artist={props.artist} techniques={props.techniques}
-                        ratingCount={props.ratingCount}
-                    /> : null
+                        ratingCount={props.ratingCount} showEdit={showEdit}
+                        showDelete={showDelete}
+                    /> : showContent === ('edit') ?
+                        <SongEditDialog
+                            title={props.title} image={props.image}
+                            artist={props.artist} techniques={props.techniques}
+                            videoId={props.videoId}
+                        /> : null
                 }
             </div>
         </div>

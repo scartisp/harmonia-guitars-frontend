@@ -3,9 +3,11 @@ import SearchSection from "../../components/shared/searchSection/SearchSection";
 import MainBody from "../../components/songLibrary/mainBody/MainBody";
 import AddItemModal from "../../components/shared/addItemModal/AddItemModal";
 import { API_BASE_URL } from '../../config';
+
+import { X } from 'lucide-react';
+
 import { useState, useEffect } from "react";
 import axios from 'axios';
-import { X } from 'lucide-react';
 
 const SongLibrary = () => {
 
@@ -63,22 +65,22 @@ const SongLibrary = () => {
                 <AddItemModal closeModal={toggleShowAddSongModal} endpoint='songs' addItem={addSong}>
                     <p>
                         <label className="form-field" htmlFor="title">Song Title:</label>
-                        <input className="form-field" type="text" name="title" placeholder="song title" required />
+                        <input id='title' className="form-field" type="text" name="title" placeholder="song title" required />
                     </p>
                     <p>
                         <label className="form-field" htmlFor="artist">Artist:</label>
-                        <input className="form-field" type="text" name="artist" placeholder="artist" required />
+                        <input id='artist' className="form-field" type="text" name="artist" placeholder="artist" required />
                     </p>
                     <p>
                         <label className="form-field" htmlFor="genre">Genre:</label>
-                        <select name='genre' required defaultValue=''>
+                        <select id='genre' name='genre' required defaultValue=''>
                             <option value='' disabled>Choose a genre</option>
                             {genres.map(genre => <option key={genre} value={genre}>{genre}</option>)}
                         </select>
                     </p>
                     <div >
                         <label className="form-field" htmlFor="techniques">Select up to 5 techniques:</label>
-                        <select value='' disabled={selectedTechniques.length >= 5}
+                        <select id='techniques' value='' disabled={selectedTechniques.length >= 5}
                             onChange={e => addSelectedTechnique(e.target.value)}>
                             <option value='' disabled>choose a technique</option>
                             {techniques.map(technique => selectedTechniques.includes(technique) ? null :
@@ -96,7 +98,7 @@ const SongLibrary = () => {
                     </div>
                     <p>
                         <label className="form-field" htmlFor="link">Youtube Link:</label>
-                        <input className="form-field" type="text" name="link" placeholder="youtube link" required />
+                        <input id='link' className="form-field" type="text" name="link" placeholder="youtube link" required />
                     </p>
                     <div>
                         <p className='flex flex-column margin-0'>
