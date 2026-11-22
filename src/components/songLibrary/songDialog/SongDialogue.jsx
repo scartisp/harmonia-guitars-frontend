@@ -41,7 +41,9 @@ const SongDialog = props => {
                             link={props.link} updateSong={props.updateSong}
                             closeDialog={props.closeDialog}
                         /> : <DeleteSongDialog
+                                id={props.id}
                                 title={props.title}
+                                deleteSong={props.deleteSong}
                                 closeDialog={props.closeDialog}
                         />
                 }

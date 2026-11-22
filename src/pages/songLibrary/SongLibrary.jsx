@@ -52,10 +52,14 @@ const SongLibrary = () => {
 
     //add a song to songs
     const addSong = song => setSongs([...songs, song]);
-
+    //update a song
     const updateSong = updatedSong => {
         setSongs(songs.map(song => song._id === updatedSong._id ? updatedSong : song));
-    }
+    };
+    //delete a song
+    const deleteSong = deletedSongId => {
+        setSongs(songs.filter(song => song._id != deletedSongId));
+    };
 
     return (
         <section>
@@ -64,7 +68,7 @@ const SongLibrary = () => {
                 typeOne='Genre' filterOne='Top songs' typeTwo='Technique' filterTwo='Bends'
                 typeThree='Song' filterThree='The thrill is Gone' displayAddModal={toggleShowAddSongModal} adding='Song'
             />
-            <MainBody isLoading={isLoading} songs={songs} updateSong={updateSong} />
+            <MainBody isLoading={isLoading} songs={songs} updateSong={updateSong} deleteSong={deleteSong} />
             {showAddSongModal &&
                 <AddItemModal closeModal={toggleShowAddSongModal} endpoint='songs' addItem={addSong}>
                     <p>

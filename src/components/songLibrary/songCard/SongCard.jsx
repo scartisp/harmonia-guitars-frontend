@@ -56,7 +56,7 @@ const SongCard = props => {
             </p>
             {showDialog &&
                 <SongDialog closeDialog={toggleShowDialog} id={props.id} title={props.title} image={props.image}
-                    artist={props.artist} techniques={props.techniques} link={props.videoId} ratingCount={props.ratingCount} genre={props.genre} updateSong={props.updateSong}/>}
+                    artist={props.artist} techniques={props.techniques} link={props.videoId} ratingCount={props.ratingCount} genre={props.genre} updateSong={props.updateSong} deleteSong={props.deleteSong}/>}
         </div>
     );
 };

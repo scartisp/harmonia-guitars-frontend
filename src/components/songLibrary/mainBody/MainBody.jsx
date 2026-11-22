@@ -13,7 +13,7 @@ const MainBody = props => {
                     props.songs.map((song) => (
                         <SongCard key={song._id} id={song._id} image= {`${API_BASE_URL}/${song.img}`} genre={song.genre}
                             title={song.title} artist={song.artist} rating={song.rating} videoId={song.videoId} techniques={song.techniques} ratingCount={song.rating_count}
-                            updateSong={props.updateSong} />
+                            updateSong={props.updateSong} deleteSong={props.deleteSong} />
                     ))
                 }
             </ListContainer>
