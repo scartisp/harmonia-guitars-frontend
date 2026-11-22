@@ -53,6 +53,10 @@ const SongLibrary = () => {
     //add a song to songs
     const addSong = song => setSongs([...songs, song]);
 
+    const updateSong = updatedSong => {
+        setSongs(songs.map(song => song._id === updatedSong._id ? updatedSong : song));
+    }
+
     return (
         <section>
             <SearchSection
@@ -60,7 +64,7 @@ const SongLibrary = () => {
                 typeOne='Genre' filterOne='Top songs' typeTwo='Technique' filterTwo='Bends'
                 typeThree='Song' filterThree='The thrill is Gone' displayAddModal={toggleShowAddSongModal} adding='Song'
             />
-            <MainBody isLoading={isLoading} songs={songs} />
+            <MainBody isLoading={isLoading} songs={songs} updateSong={updateSong} />
             {showAddSongModal &&
                 <AddItemModal closeModal={toggleShowAddSongModal} endpoint='songs' addItem={addSong}>
                     <p>
@@ -78,7 +82,7 @@ const SongLibrary = () => {
                             {genres.map(genre => <option key={genre} value={genre}>{genre}</option>)}
                         </select>
                     </p>
-                    <div >
+                    <div>
                         <label className="form-field" htmlFor="techniques">Select up to 5 techniques:</label>
                         <select id='techniques' value='' disabled={selectedTechniques.length >= 5}
                             onChange={e => addSelectedTechnique(e.target.value)}>
@@ -86,7 +90,7 @@ const SongLibrary = () => {
                             {techniques.map(technique => selectedTechniques.includes(technique) ? null :
                                 <option key={technique} value={technique}>{technique}</option>)}
                         </select>
-                        <div className='technique-list-div-song-library-modal'>
+                        <div className='flex wrap gap-8px technique-list-div-modal'>
                             {selectedTechniques.map(technique => (
                                 <span key={technique} className='flex align-items-center gap-4px'>
                                     {technique}

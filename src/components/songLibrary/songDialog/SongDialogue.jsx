@@ -1,9 +1,10 @@
 import { useState } from "react";
 
-import { X } from "lucide-react";
+import { Delete, X } from "lucide-react";
 
 import SongDetailsDialog from "./detailsDialog/SongDetailsDialog";
 import SongEditDialog from "./editDialog/SongEditDialog";
+import DeleteSongDialog from "./deleteDialog/DeleteSongDialog";
 
 const SongDialog = props => {
     const [showContent, setShowContent] = useState('details');
@@ -35,10 +36,14 @@ const SongDialog = props => {
                         showDelete={showDelete}
                     /> : showContent === ('edit') ?
                         <SongEditDialog
-                            title={props.title} image={props.image}
-                            artist={props.artist} techniques={props.techniques}
-                            videoId={props.videoId}
-                        /> : null
+                            id={props.id} title={props.title} image={props.image}
+                            artist={props.artist} genre={props.genre} techniques={props.techniques}
+                            link={props.link} updateSong={props.updateSong}
+                            closeDialog={props.closeDialog}
+                        /> : <DeleteSongDialog
+                                title={props.title}
+                                closeDialog={props.closeDialog}
+                        />
                 }
             </div>
         </div>

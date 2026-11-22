@@ -55,8 +55,8 @@ const SongCard = props => {
                     onClick={togglePlaying}>Listen on Youtube</span>
             </p>
             {showDialog &&
-                <SongDialog closeDialog={toggleShowDialog} title={props.title} image={props.image}
-                    artist={props.artist} techniques={props.techniques} link={props.videoId} ratingCount={props.ratingCount} genre={props.genre} />}
+                <SongDialog closeDialog={toggleShowDialog} id={props.id} title={props.title} image={props.image}
+                    artist={props.artist} techniques={props.techniques} link={props.videoId} ratingCount={props.ratingCount} genre={props.genre} updateSong={props.updateSong}/>}
         </div>
     );
 };

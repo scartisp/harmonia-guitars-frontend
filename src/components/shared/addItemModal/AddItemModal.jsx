@@ -6,7 +6,7 @@ import { useState } from 'react';
 const AddItemModal = ({ closeModal, endpoint, addItem, children }) => {
     const [result, setResult] = useState('');
 
-    const addItemToServer = async(e) => {
+    const addItemToServer = async (e) => {
         e.preventDefault();
         setResult('Sending...');
         const formData = new FormData(e.target);
@@ -28,7 +28,7 @@ const AddItemModal = ({ closeModal, endpoint, addItem, children }) => {
             setResult('error adding item');
         }
     }
-    
+
     return (
         <div className='w3-modal modal' onClick={closeModal}>
             <div
@@ -44,9 +44,7 @@ const AddItemModal = ({ closeModal, endpoint, addItem, children }) => {
                     <p style={{ marginTop: '5px' }}><button className='form-field form-send-button pointer' type='submit'>Add Song</button></p>
                     <p id='form-result' className='form-field' >{result}</p>
                 </form>
-
             </div>
-
         </div>
     );
 };
