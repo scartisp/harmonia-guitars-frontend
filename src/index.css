@@ -305,7 +305,7 @@ body img {
   flex-direction: column;
   font-family: var(--inter-font);
   margin: 0;
-  margin-bottom: 5px;
+  margin-bottom: 10px;
 }
 
 #item-form label {
@@ -351,12 +351,17 @@ body img {
   border: transparent;
 }
 
+
+.border-radious-6px {
+  border-radius: 6px;
+}
+
 .border-radious-14px {
   border-radius: 14px;
 }
 
-.border-radious-6px {
-  border-radius: 6px;
+.border-radious-20px {
+  border-radius: 20px;
 }
 
 .gap-8px {

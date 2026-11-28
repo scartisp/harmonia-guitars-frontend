@@ -88,7 +88,7 @@ const SongLibrary = () => {
                     </p>
                     <div>
                         <label className="form-field" htmlFor="techniques">Select up to 5 techniques:</label>
-                        <select id='techniques' value='' disabled={selectedTechniques.length >= 5}
+                        <select style={{marginBottom: '5px'}} id='techniques' value='' disabled={selectedTechniques.length >= 5}
                             onChange={e => addSelectedTechnique(e.target.value)}>
                             <option value='' disabled>choose a technique</option>
                             {techniques.map(technique => selectedTechniques.includes(technique) ? null :
@@ -111,7 +111,7 @@ const SongLibrary = () => {
                     <div>
                         <p className='flex flex-column margin-0'>
                             <label className="form-field" htmlFor="img">Image:</label>
-                            {addedSongImgSrc === '' ? null : <img src={addedSongImgSrc} />}
+                            {addedSongImgSrc === '' ? null : <img style={{marginBottom: '5px'}} src={addedSongImgSrc} />}
                             <input className="form-field body-txt-font txt-cream" type="file" accept="image/*" name="img"
                                 placeholder="add image" onChange={uploadImg} required />
                         </p>

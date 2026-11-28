@@ -1,5 +1,6 @@
 import './AddItemModal.css'
 import { API_BASE_URL } from '../../../config';
+import getYoutubeId from '../../../utils/getYoutubeId';
 import { X } from 'lucide-react';
 import { useState } from 'react';
 
@@ -10,7 +11,11 @@ const AddItemModal = ({ closeModal, endpoint, addItem, children }) => {
         e.preventDefault();
         setResult('Sending...');
         const formData = new FormData(e.target);
-
+        //validate link
+        if (formData.has('link') && !getYoutubeId(formData.get('link'))) {
+            setResult('Please enter a valid YouTube link');
+            return;
+        }
         const response = await fetch(`${API_BASE_URL}/api/${endpoint}`,
             {
                 'method': 'POST',
@@ -32,7 +37,7 @@ const AddItemModal = ({ closeModal, endpoint, addItem, children }) => {
     return (
         <div className='w3-modal modal' onClick={closeModal}>
             <div
-                className="w3-modal-content flex jst-cnt-center body-marginal-padding background-deepest-indigo max-width-500 border-radious-14px" onClick={e => e.stopPropagation()}>
+                className="w3-modal-content flex jst-cnt-center body-marginal-padding background-deepest-indigo max-width-500 border-radious-20px" onClick={e => e.stopPropagation()}>
                 <div className="w3-container padding-0">
                     <span id="dialog-close"
                         className="w3-button w3-display-topright" onClick={closeModal}>
@@ -41,7 +46,7 @@ const AddItemModal = ({ closeModal, endpoint, addItem, children }) => {
                 </div>
                 <form id='item-form' onSubmit={addItemToServer}>
                     {children}
-                    <p style={{ marginTop: '5px' }}><button className='form-field form-send-button pointer' type='submit'>Add Song</button></p>
+                    <p><button className='form-field form-send-button pointer' type='submit'>Add Song</button></p>
                     <p id='form-result' className='form-field' >{result}</p>
                 </form>
             </div>

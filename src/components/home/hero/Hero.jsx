@@ -1,9 +1,11 @@
-import arrowRight from '../images/arrow-right-indigo-deep.png';
+import './Hero.css';
 import Button from '../../shared/button/Button';
 
-import './Hero.css';
+import { useNavigate } from 'react-router-dom';
 
 const Hero = () => {
+    const navigate = useNavigate();
+
     return (
         <section id='hero-section' className='border-box width-100 section-divider'>
             <div id='hero-content-div' className='jst-slf-center width-100 max-width-2000'>
@@ -13,7 +15,7 @@ const Hero = () => {
                     <h2 className='txt-orange'>real people</h2>
                 </div>
                 <p id="hero-p" className='body-txt-font txt-cream'>Build a weekly practice schedule around the songs, techniques, and genres you want to master!</p>
-                <Button txtColor='txt-indigo-deep' backgroundColor='background-orange' border='transparent' text='build your schedule' arrowColor='var(--brand-indigo-deep)'/>
+                <Button onClick={() => navigate('/newSchedule')} txtColor='txt-indigo-deep' backgroundColor='background-orange' border='transparent' text='build your schedule' arrowColor='var(--brand-indigo-deep)'/>
             </div>
         </section>
     );

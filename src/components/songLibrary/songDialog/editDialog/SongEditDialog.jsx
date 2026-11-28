@@ -1,4 +1,5 @@
 import { API_BASE_URL } from "../../../../config";
+import getYoutubeId from "../../../../utils/getYoutubeId";
 
 import { X } from "lucide-react";
 
@@ -50,8 +51,13 @@ const SongEditDialog = props => {
         else if (selectedTechniques.length === 0) formData.append('techniques', '');
         if (formData.get('link') === '') formData.delete('link');
         if (formData.get('img').size === 0) formData.delete('img');
+        //validate link
+        if (formData.has('link') && !getYoutubeId(formData.get('link'))) {
+            setResult('Please enter a valid YouTube link');
+            return;
+        }
 
-          const response = await fetch(`${API_BASE_URL}/api/songs/${props.id}`,
+        const response = await fetch(`${API_BASE_URL}/api/songs/${props.id}`,
             {
                 'method': 'PATCH',
                 'body': formData
@@ -97,7 +103,7 @@ const SongEditDialog = props => {
             </p>
             <div>
                 <label className="form-field" htmlFor="techniques">Select up to 5 techniques:</label>
-                <select id='techniques' value='' disabled={selectedTechniques.length >= 5}
+                <select style={{ marginBottom: '5px' }} id='techniques' value='' disabled={selectedTechniques.length >= 5}
                     onChange={e => addSelectedTechnique(e.target.value)}>
                     <option value='' disabled>choose a technique</option>
                     {techniques.map(technique => selectedTechniques.includes(technique) ? null :
@@ -115,17 +121,17 @@ const SongEditDialog = props => {
             </div>
             <p>
                 <label className="form-field" htmlFor="link">Youtube Link:</label>
-                <input id='link' className="form-field" type="text" name="link" placeholder="youtube link"/>
+                <input id='link' className="form-field" type="text" name="link" placeholder="youtube link" />
             </p>
             <div>
                 <p className='flex flex-column margin-0'>
                     <label className="form-field" htmlFor="img">Image:</label>
-                    <img src={addedSongImgSrc} />
+                    <img style={{ marginBottom: '8px' }} src={addedSongImgSrc} />
                     <input className="form-field body-txt-font txt-cream" type="file" accept="image/*" name="img"
                         placeholder="add image" onChange={uploadImg} />
                 </p>
             </div>
-            <p style={{ marginTop: '5px' }}><button className='form-field form-send-button pointer' type='submit'>update Song</button></p>
+            <p><button className='form-field form-send-button pointer' type='submit'>update Song</button></p>
             <p id='form-result' className='form-field' >{result}</p>
         </form>
     );
