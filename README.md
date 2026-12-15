@@ -1,70 +1,54 @@
-# Getting Started with Create React App
+# Harmonia Guitars — Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A web app for guitarists to build a weekly practice schedule around the songs, techniques and genres they want to learn.
 
-## Available Scripts
+Built with **React 19, React Router and Axios**. Data comes from the [Harmonia Guitars backend](https://github.com/scartisp/harmonia-guitars-backend), an Express and MongoDB REST API.
 
-In the project directory, you can run:
+**Live site:** https://scartisp.github.io/harmonia-guitars-frontend
 
-### `npm start`
+> **Status: in progress.** The **Song Library** is fully connected to the backend. The Technique Library and the practice-schedule pages are currently static designs that will be wired up next (see [Roadmap](#roadmap)).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Features
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Working
+- **Song library.** Songs are loaded from the API and shown as cards with genre, rating and techniques.
+- **Add, edit and delete songs** through modal dialogs. Image uploads show a preview before saving.
+- **Edits send only changed fields.** The edit form compares against the original song and sends a `PATCH` with just the differences.
+- **Technique picker.** Pick up to 5 techniques from the server's list; each can be removed again.
+- **YouTube playback.** Links are checked in the browser (watch, `youtu.be`, Shorts, embed and live formats) before submitting, and songs play in an embedded player.
 
-### `npm test`
+### Designed, not yet connected
+- Technique library with filters
+- Schedule library and the weekly schedule builder (days, timed songs and techniques, goals)
+- Search bar and filter pills
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Running locally
 
-### `npm run build`
+Requires Node.js 20+.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm install
+npm start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The app opens at `http://localhost:3000`. To use a local backend instead of the deployed one, set `API_BASE_URL` to `LOCAL_API` in `src/config.js` and start the backend on port 3002.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+To deploy to GitHub Pages: `npm run deploy`.
 
-### `npm run eject`
+## Project structure
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```
+src/pages/        one component per route (Home, SongLibrary, TechniqueLibrary, ScheduleLibrary, NewSchedule)
+src/components/   components grouped by page, plus shared/ (search, modal, list container, button)
+src/utils/        helpers (YouTube link parser)
+src/config.js     API base URL
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Roadmap
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- [x] Song library connected to the API: create, read, update, delete
+- [ ] Working search and filters
+- [ ] Technique library loaded from the API
+- [ ] Practice schedule builder: add songs and techniques to days, set times and goals
+- [ ] User accounts
+- [ ] Component tests with React Testing Library
