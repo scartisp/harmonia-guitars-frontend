@@ -17,7 +17,8 @@ const Navigation = () => {
         setHovered(linkTo)
     }
     const { pathname } = useLocation();
-    const highlighted = hovered ?? pathname;
+    // /scheduleLibrary/<id> still highlights "schedule library"
+    const highlighted = hovered ?? links.find(link => pathname === link.to || pathname.startsWith(`${link.to}/`))?.to;
 
     //toggle nav stuff
     const [menuOpen, setMenuOpen] = useState(false);

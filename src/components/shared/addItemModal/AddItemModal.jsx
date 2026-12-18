@@ -1,56 +1,48 @@
-import './AddItemModal.css'
 import { API_BASE_URL } from '../../../config';
 import getYoutubeId from '../../../utils/getYoutubeId';
-import { X } from 'lucide-react';
+import { compressFormImage } from '../../../utils/compressImage';
+import Modal from '../modal/Modal';
 import { useState } from 'react';
 
-const AddItemModal = ({ closeModal, endpoint, addItem, children }) => {
+// Form in a modal that POSTs its fields (multipart) to /api/<endpoint>
+const AddItemModal = ({ closeModal, endpoint, addItem, submitLabel = 'Add', children }) => {
     const [result, setResult] = useState('');
+    const [sending, setSending] = useState(false);
 
-    const addItemToServer = async (e) => {
+    const addItemToServer = async e => {
         e.preventDefault();
-        setResult('Sending...');
         const formData = new FormData(e.target);
-        //validate link
         if (formData.has('link') && !getYoutubeId(formData.get('link'))) {
             setResult('Please enter a valid YouTube link');
             return;
         }
-        const response = await fetch(`${API_BASE_URL}/api/${endpoint}`,
-            {
-                'method': 'POST',
-                'body': formData
+        setSending(true);
+        setResult('Sending...');
+        try {
+            await compressFormImage(formData);
+            const response = await fetch(`${API_BASE_URL}/api/${endpoint}`, { method: 'POST', body: formData });
+            if (!response.ok) {
+                setResult(`Could not add it: ${await response.text()}`);
+                return;
             }
-        );
-        await new Promise(resolve => setTimeout(resolve, 1000));
-        if (response.status === 200) {
-            const newSong = await response.json()
-            addItem(newSong);
-            setResult('item added');
-            await new Promise(resolve => setTimeout(resolve, 1000));
-            closeModal();
-        } else {
-            setResult('error adding item');
+            addItem(await response.json());
+            setResult('Added!');
+            setTimeout(closeModal, 700);
+        } catch {
+            setResult('Could not reach the server, please try again');
+        } finally {
+            setSending(false);
         }
-    }
+    };
 
     return (
-        <div className='w3-modal modal' onClick={closeModal}>
-            <div
-                className="w3-modal-content flex jst-cnt-center body-marginal-padding background-deepest-indigo max-width-500 border-radious-20px" onClick={e => e.stopPropagation()}>
-                <div className="w3-container padding-0">
-                    <span id="dialog-close"
-                        className="w3-button w3-display-topright" onClick={closeModal}>
-                        <X color={'var(--brand-cream)'} />
-                    </span>
-                </div>
-                <form id='item-form' onSubmit={addItemToServer}>
-                    {children}
-                    <p><button className='form-field form-send-button pointer' type='submit'>Add Song</button></p>
-                    <p id='form-result' className='form-field' >{result}</p>
-                </form>
-            </div>
-        </div>
+        <Modal onClose={closeModal}>
+            <form id='item-form' onSubmit={addItemToServer}>
+                {children}
+                <p><button className='form-field form-send-button pointer' type='submit' disabled={sending}>{submitLabel}</button></p>
+                <p id='form-result' className='form-field' aria-live='polite'>{result}</p>
+            </form>
+        </Modal>
     );
 };
 

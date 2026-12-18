@@ -36,7 +36,7 @@ const Carousel = () => {
     return (
         <section className='border-box background-indigo width-100 body-marginal-padding section-divider'>
             <div id='carousel-container' className='flex flex-row align-items-center jst-cnt-center'>
-                <img src={carouselPrevArrow} id="carousel-prev" className="pointer" />
+                <img src={carouselPrevArrow} id="carousel-prev" className="pointer" alt="previous genre" />
                 <Swiper
                     id='card-swiper'
                     modules={[Navigation, Pagination, Autoplay]}
@@ -65,7 +65,7 @@ const Carousel = () => {
                         </SwiperSlide>
                     ))}
                 </Swiper>
-                <img src={carouselNextArrow} id="carousel-next" className="pointer" />
+                <img src={carouselNextArrow} id="carousel-next" className="pointer" alt="next genre" />
             </div>
             <div id="carousel-dots-div" className='flex flex-row align-self-center jst-slf-center'>
                 <div className="carousel-selected"></div>

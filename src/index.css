@@ -27,7 +27,7 @@ body img {
   max-height: 100%;
 }
 
-/*shared calsses*/
+/*shared classes*/
 
 /*txt*/
 
@@ -65,6 +65,10 @@ body img {
 
 .font-18px {
   font-size: 18px;
+}
+
+.font-16px {
+  font-size: 16px;
 }
 
 .font-22px {
@@ -224,6 +228,10 @@ body img {
   max-width: 400px;
 }
 
+.max-width-100 {
+  max-width: 100%;
+}
+
 .max-width-300 {
   max-width: 300px;
 }
@@ -334,7 +342,15 @@ body img {
   border-radius: 6px;
 }
 
-/*msc*/
+/*misc*/
+.back-link {
+  width: fit-content;
+}
+
+.detail-back-bar {
+  padding: 14px 30px 0 30px;
+}
+
 .border-box {
   box-sizing: border-box;
 }
@@ -352,15 +368,15 @@ body img {
 }
 
 
-.border-radious-6px {
+.border-radius-6px {
   border-radius: 6px;
 }
 
-.border-radious-14px {
+.border-radius-14px {
   border-radius: 14px;
 }
 
-.border-radious-20px {
+.border-radius-20px {
   border-radius: 20px;
 }
 
@@ -370,6 +386,10 @@ body img {
 
 .gap-4px {
   gap: 4px;
+}
+
+.gap-40px {
+  gap: 40px;
 }
 
 .item-border {
@@ -382,4 +402,22 @@ body img {
 
 .general-btn-padding {
   padding: 14px;
+}
+
+.link-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.icon-btn {
+  display: flex;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.7;
 }

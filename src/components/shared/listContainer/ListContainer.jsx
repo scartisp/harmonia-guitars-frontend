@@ -1,25 +1,25 @@
 import './ListContainer.css'
-import { useState } from 'react';
+import { Children, useState } from 'react';
 
-const ListContainer = ({ children, title }) => {
-    //toggle collapsed
+const COLLAPSED_COUNT = 3;
+
+const ListContainer = ({ children, title, emptyText = 'Nothing here yet.' }) => {
     const [isCollapsed, setCollapsed] = useState(true);
-    const toggleCollapsed = () => {
-        setCollapsed(!isCollapsed);
-    }
+    const count = Children.count(children);
 
     return (
-        <div style={{ padding: '18px 20px 60px 20px', borderRadius: '18px' }}
-            className='border-box background-indigo-deep jst-slf-center width-100 max-width-1300'>
+        <div className='list-container border-box background-indigo-deep jst-slf-center width-100 max-width-1300'>
             <p className="list-container-title flex jst-cnt-spc-between align-items-center margin-0">
-                <span style={{ paddingRight: '10px' }} className="h-font font-46px txt-cream uppercase">{title}</span>
-                <span style={{ whiteSpace: 'nowrap', padding: '5px', borderRadius: '5px' }}
-                    className="body-txt-font font-15px txt-indigo-deep background-orange pointer"
-                    onClick={toggleCollapsed}>Expand List</span>
+                <span className="list-container-heading h-font font-46px txt-cream uppercase">{title}</span>
+                {count > COLLAPSED_COUNT &&
+                    <button type='button' className="list-container-toggle body-txt-font font-15px txt-indigo-deep background-orange pointer"
+                        onClick={() => setCollapsed(!isCollapsed)}>
+                        {isCollapsed ? `Expand List (${count})` : 'Collapse List'}
+                    </button>}
             </p>
-            <div className={`card-grid-div ${isCollapsed ? 'list-collapsed' : ''}`}>
-                {children}
-            </div>
+            {count === 0
+                ? <p className='body-txt-font font-18px txt-cream list-container-empty'>{emptyText}</p>
+                : <div className={`card-grid-div ${isCollapsed ? 'list-collapsed' : ''}`}>{children}</div>}
         </div>
     );
 };

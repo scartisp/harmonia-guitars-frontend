@@ -8,6 +8,7 @@ import SongLibrary from './pages/songLibrary/SongLibrary';
 import TechniqueLibrary from './pages/techniqueLibrary/TechniqueLibrary';
 import ScheduleLibrary from './pages/scheduleLibrary/ScheduleLibrary';
 import NewSchedule from './pages/newSchedule/NewSchedule';
+import ScheduleDetail from './pages/scheduleDetail/ScheduleDetail';
 
 const App = () => {
   return (
@@ -16,9 +17,10 @@ const App = () => {
         <Route path='/' element={<Layout />}>
           <Route index element={<Home />} />
           <Route path='songLibrary' element={<SongLibrary />} />
-          <Route path='techniqueLibrary' element= {<TechniqueLibrary />} />
-          <Route path='scheduleLibrary' element= {<ScheduleLibrary />} />
-          <Route path='newSchedule' element= {<NewSchedule />} />
+          <Route path='techniqueLibrary' element={<TechniqueLibrary />} />
+          <Route path='scheduleLibrary' element={<ScheduleLibrary />} />
+          <Route path='scheduleLibrary/:id' element={<ScheduleDetail />} />
+          <Route path='newSchedule' element={<NewSchedule />} />
         </Route>
       </Routes>
     </HashRouter>

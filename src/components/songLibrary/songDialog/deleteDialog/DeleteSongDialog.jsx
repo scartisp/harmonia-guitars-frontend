@@ -1,43 +1,39 @@
 import { API_BASE_URL } from "../../../../config";
-
 import { useState } from "react";
 
-
-const DeleteSongDialog = props => {
-
+const DeleteSongDialog = ({ song, deleteSong, closeDialog }) => {
     const [result, setResult] = useState('');
+    const [deleting, setDeleting] = useState(false);
 
     const deleteItem = async () => {
+        setDeleting(true);
         setResult('deleting...');
-
-        const response = await fetch(`${API_BASE_URL}/api/songs/${props.id}`,
-            {
-                'method': 'DELETE'
+        try {
+            const response = await fetch(`${API_BASE_URL}/api/songs/${song._id}`, { method: 'DELETE' });
+            if (response.ok) {
+                // removing the song from the list also closes this dialog
+                deleteSong(song._id);
+                return;
             }
-        );
-
-        await new Promise(resolve => setTimeout(resolve, 1000));
-        if (response.status === 200) {
-            setResult('song deleted');
-            props.deleteSong(props.id);
-        } else {
-            setResult('error adding item');
+            setResult('Could not delete the song');
+        } catch {
+            setResult('Could not reach the server, please try again');
         }
-    }
+        setDeleting(false);
+    };
 
     return (
         <div>
             <h3 className="h-font txt-cream font-22px">
-                Are you sure you want to delete {props.title}?
+                Are you sure you want to delete {song.title}?
             </h3>
             <div className="flex gap-8px jst-slf-center">
-                <button style={{ padding: '6px', width: '50px' }} className="border-box body-txt-font txt-indigo-deep font-15px
-                background-orange border-none border-radious-6px pointer" onClick={deleteItem}>yes</button>
-                <button style={{ padding: '6px', width: '50px' }} className="border-box body-txt-font txt-indigo-deep font-15px
-                background-orange border-none border-radious-6px pointer"
-                    onClick={props.closeDialog}>no</button>
+                <button type='button' className="dialog-choice-btn body-txt-font txt-indigo-deep font-15px background-orange pointer"
+                    disabled={deleting} onClick={deleteItem}>yes</button>
+                <button type='button' className="dialog-choice-btn body-txt-font txt-indigo-deep font-15px background-orange pointer"
+                    onClick={closeDialog}>no</button>
             </div>
-            <p id='form-result' className='form-field' >{result}</p>
+            <p id='form-result' className='form-field' aria-live='polite'>{result}</p>
         </div>
     );
 };

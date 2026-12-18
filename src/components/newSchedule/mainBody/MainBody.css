@@ -9,10 +9,26 @@
 }
 
 .opened-day-li {
-  /* padding: 30px 20px; */
   background-color: var(--brand-indigo-deep);
   border: 1px solid var(--brand-orange);
   border-radius: 18px;
+}
+
+.day-header {
+  padding: 20px;
+  gap: 10px 0;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 18px;
+}
+
+.day-chevron {
+  transition: transform 0.2s ease;
+}
+
+.day-chevron-open {
+  transform: rotate(180deg);
 }
 
 .day-title {
@@ -40,10 +56,6 @@
   padding: 5px 10px;
 }
 
-.day-time img {
-  margin-right: 6px;
-}
-
 .day-body {
   display: flex;
   flex-direction: column;
@@ -53,6 +65,20 @@
   margin: 0 32px 18px 32px;
   background-color: var(--brand-deepest-indigo);
   border-radius: 5px;
+}
+
+.schedule-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.schedule-entry[draggable="true"] > .scheduled-item:first-child {
+  cursor: grab;
+}
+
+.schedule-entry-dragging {
+  opacity: 0.5;
 }
 
 .scheduled-item {
@@ -80,6 +106,7 @@
 .scheduled-item-img {
   height: 44px;
   width: 44px;
+  object-fit: cover;
   border-radius: 8px;
 }
 
@@ -171,6 +198,26 @@
 
 .goal-txt-div p {
   font-size: 12px;
+}
+
+#new-schedule-goal-ul .goal-form {
+  font-family: var(--inter-font);
+}
+
+.goal-form input {
+  font-family: var(--inter-font);
+  font-size: 14px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: none;
+}
+
+.goal-form button {
+  font-family: var(--inter-font);
+  font-size: 13px;
+  padding: 5px 9px;
+  border: none;
+  border-radius: 6px;
 }
 
 /* responsive design */

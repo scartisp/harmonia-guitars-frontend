@@ -1,0 +1,66 @@
+.item-picker {
+  gap: 14px;
+}
+
+.item-picker-search {
+  min-width: 220px;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+
+.item-picker-search input {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--inter-font);
+  font-size: 14px;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.item-picker-search:focus-within {
+  outline: 2px solid var(--brand-orange);
+}
+
+.item-picker-minutes input {
+  width: 60px;
+  font-family: var(--inter-font);
+  font-size: 14px;
+  padding: 4px;
+  border-radius: 6px;
+  border: none;
+}
+
+.item-picker-list {
+  max-height: min(420px, 50vh);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.item-picker-row {
+  padding: 8px 10px;
+  background-color: var(--brand-indigo-deep);
+  border: 1px solid var(--brand-cream);
+  border-radius: 10px;
+}
+
+.item-picker-add {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  font-family: var(--inter-font);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand-indigo-deep);
+  background-color: var(--brand-orange);
+  padding: 5px 10px;
+  border: none;
+  border-radius: 6px;
+}
+
+.item-picker-added {
+  color: var(--brand-cream);
+  background-color: var(--brand-indigo);
+}

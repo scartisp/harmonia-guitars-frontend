@@ -1,11 +1,13 @@
-import './Button.css'
-import {ArrowRight} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
-const Button = props => {
+const Button = ({ onClick, type = 'button', text, border = 'none', txtColor, backgroundColor, fontWeight, arrowColor, className = '' }) => {
     return (
-        <button onClick={props.onClick} style={{borderRadius: '6px', border: props.border }} className={`general-btn-padding flex align-items-center jst-cnt-center body-txt-font ${props.className ?? ''} ${props.txtColor}
-                font-15px uppercase ${props.fontWeight} ${props.border} ${props.backgroundColor} pointer`}>{props.text}
-            <ArrowRight style={{paddingLeft: '10px'}} color={props.arrowColor}/></button>
+        <button type={type} onClick={onClick} style={{ borderRadius: '6px', border }}
+            className={`general-btn-padding flex align-items-center jst-cnt-center body-txt-font font-15px uppercase pointer
+                ${txtColor ?? ''} ${fontWeight ?? ''} ${backgroundColor ?? ''} ${className}`}>
+            {text}
+            <ArrowRight style={{ paddingLeft: '10px' }} color={arrowColor} />
+        </button>
     );
 };
 

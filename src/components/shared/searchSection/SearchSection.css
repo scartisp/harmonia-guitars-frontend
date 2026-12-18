@@ -5,3 +5,38 @@
   row-gap: 20px;
   box-sizing: border-box;
 }
+
+.add-filter-btn {
+  font-family: var(--inter-font);
+  font-size: 14px;
+  color: var(--brand-cream);
+  background: transparent;
+  padding: 6px 12px;
+  border: 1px dashed var(--brand-cream);
+  border-radius: 12px;
+}
+
+.add-item-btn {
+  padding: 7px;
+}
+
+.add-filter-form {
+  padding: 6px 8px;
+  border-radius: 12px;
+}
+
+.add-filter-form select {
+  font-family: var(--inter-font);
+  font-size: 14px;
+  max-width: 220px;
+  padding: 3px;
+  border-radius: 6px;
+}
+
+.add-filter-form button {
+  font-family: var(--inter-font);
+  font-size: 13px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 6px;
+}

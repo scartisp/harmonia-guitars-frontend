@@ -42,3 +42,20 @@
   border: 1px solid var(--brand-cream);
   border-radius: 6px;
 }
+.schedule-card-subtitle {
+  padding-left: 18px;
+  margin-top: 14px;
+  margin-bottom: 0;
+}
+
+.schedule-level-p {
+  font-size: 12px;
+  padding: 5px;
+  top: 10px;
+  left: 10px;
+  border-radius: 5px;
+}
+
+.schedule-metadata-div {
+  align-items: center;
+}

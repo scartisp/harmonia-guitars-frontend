@@ -1,0 +1,29 @@
+.rating-input-btn {
+  width: 30px;
+  height: 30px;
+  font-family: var(--inter-font);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand-cream);
+  background-color: var(--brand-indigo-deep);
+  border: 1px solid var(--brand-cream);
+  border-radius: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.rating-input-btn-lit {
+  color: var(--brand-indigo-deep);
+  background-color: var(--brand-orange);
+  border-color: var(--brand-orange);
+}
+
+.rating-input-btn:disabled {
+  opacity: 0.6;
+}
+
+/* in the narrow column next to a schedule: two rows of five */
+#new-schedule-top-right-top-div .rating-input {
+  display: grid;
+  grid-template-columns: repeat(5, 30px);
+  justify-content: center;
+}

@@ -6,6 +6,7 @@
 }
 
 .search-unselected {
+  color: var(--brand-cream);
   background-color: transparent;
   border: 1px solid var(--brand-cream);
 }

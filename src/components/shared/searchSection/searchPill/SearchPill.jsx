@@ -1,10 +1,11 @@
 import './SearchPill.css'
 
-const SearchPill = props => {
+const SearchPill = ({ text, selected, onClick }) => {
     return (
-        <span className={`search-pill search-unselected ${props.selected ? 'search-selected': ''}`} onClick={props.onClick}>
-            {props.text}
-        </span>
+        <button type='button' aria-pressed={selected}
+            className={`search-pill body-txt-font font-15px ${selected ? 'search-selected' : 'search-unselected'}`} onClick={onClick}>
+            {text}
+        </button>
     );
 };
 

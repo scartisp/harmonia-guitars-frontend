@@ -61,3 +61,14 @@
   border: 1px solid var(--brand-cream);
   border-radius: 6px;
 }
+.song-card-artist {
+  padding: 4px 18px 0 18px;
+  opacity: 0.85;
+}
+
+.song-card-link {
+  padding: 0 0 0 8px;
+  margin: 0;
+  background: transparent;
+  border: none;
+}
