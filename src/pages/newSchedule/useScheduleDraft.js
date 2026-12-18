@@ -57,7 +57,16 @@ export const useScheduleDraft = () => {
         const current = draftRef.current;
         if (!current.published) return;
         if (isScheduleEmpty(current.schedule)) {
+            // a schedule with no practice time never shows in the library: if it was
+            // published before everything was removed, take it down until there is something again
             setSyncStatus('empty');
+            const hiddenBody = 'hidden-while-empty';
+            if (current.serverId && lastSentRef.current !== hiddenBody) {
+                const res = await fetch(`${API_BASE_URL}/api/schedules/${current.serverId}`, {
+                    method: 'PATCH', headers: jsonHeaders(current.editToken), body: JSON.stringify({ published: false }), keepalive,
+                }).catch(() => null);
+                if (res?.ok) lastSentRef.current = hiddenBody;
+            }
             return;
         }
         const payload = schedulePayload(current.schedule);

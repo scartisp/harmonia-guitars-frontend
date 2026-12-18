@@ -10,7 +10,7 @@ import { isScheduleEmpty } from '../../utils/schedule';
 
 const STATUS_TEXT = {
     private: 'Only you can see this schedule. Turn on public to share it in the schedule library.',
-    empty: 'Add a song or technique and it will be published.',
+    empty: 'Not in the library: a schedule needs some practice time to be published. It will publish as soon as you add a song or technique.',
     pending: 'Publishing your changes in a few seconds...',
     saving: 'Publishing...',
     saved: 'Published in the schedule library.',

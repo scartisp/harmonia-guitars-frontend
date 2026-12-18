@@ -1,6 +1,6 @@
 import ListContainer from "../../shared/listContainer/ListContainer";
 import ScheduleCard from "../scheduleCard/ScheduleCard";
-import { isSearchActive, matchesSearch } from '../../../utils/search';
+import { isSearchActive, searchItems } from '../../../utils/search';
 import { byNewest, byRating, isTopRated } from '../../../utils/ratings';
 import { scheduleGenres, scheduleSongs, scheduleTechniques } from '../../../utils/schedule';
 
@@ -37,7 +37,7 @@ const MainBody = ({ status, schedules, genres, search }) => {
     if (status === 'error') return wrap(<p className='body-txt-font txt-cream font-22px align-self-center'>Could not load the schedules. Please refresh to try again.</p>);
 
     const searching = isSearchActive(search);
-    const results = searching ? schedules.filter(s => matchesSearch(s, search, scopeFields, filterFields)) : [];
+    const results = searching ? searchItems(schedules, search, scopeFields, filterFields) : [];
     const newest = [...schedules].sort(byNewest);
     const byFocus = focus => newest.filter(s => s.focus === focus || s.focus === 'both');
 

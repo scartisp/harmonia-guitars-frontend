@@ -56,7 +56,7 @@
 }
 
 .schedule-description-input {
-  resize: vertical;
+  resize: none;
   margin-top: 2px;
 }
 

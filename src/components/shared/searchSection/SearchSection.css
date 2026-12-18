@@ -40,3 +40,47 @@
   border: none;
   border-radius: 6px;
 }
+
+.filter-combobox input {
+  box-sizing: border-box;
+  width: 240px;
+  font-family: var(--inter-font);
+  font-size: 14px;
+  padding: 4px 6px;
+  border: none;
+  border-radius: 6px;
+}
+
+.filter-combobox input:focus {
+  outline: 2px solid var(--brand-orange);
+}
+
+.filter-combobox-list {
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 10;
+  width: 240px;
+  max-height: 240px;
+  overflow-y: auto;
+  background-color: var(--brand-deepest-indigo);
+  border: 1px solid var(--brand-cream);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+.filter-combobox-option,
+.filter-combobox-empty {
+  font-family: var(--inter-font);
+  font-size: 14px;
+  color: var(--brand-cream);
+  padding: 7px 10px;
+}
+
+.filter-combobox-empty {
+  opacity: 0.7;
+}
+
+.filter-combobox-option-active {
+  color: var(--brand-indigo-deep);
+  background-color: var(--brand-orange);
+}

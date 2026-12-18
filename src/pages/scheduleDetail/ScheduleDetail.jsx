@@ -93,7 +93,7 @@ const ScheduleDetail = () => {
         <section>
             <div className='background-deepest-indigo detail-back-bar'>{backLink}</div>
             <TopSection schedule={schedule} actions={actions} />
-            <MainBody schedule={schedule} techniqueInfo={techniqueInfo} openAllDays />
+            <MainBody schedule={schedule} techniqueInfo={techniqueInfo} />
         </section>
     );
 };

@@ -1,6 +1,8 @@
 .filter-item-p {
+  box-sizing: border-box;
+  height: 44px; /* fixed, so the filter lists can show exactly five rows */
   margin-top: 0;
-  padding: 10px;
+  padding: 0 10px;
   border: 1px solid transparent;
   border-radius: 8px;
   transition: background-color 0.25s ease, border-color 0.25s ease;
@@ -17,7 +19,7 @@
 }
 
 .filter-item-p:last-child {
-  margin-bottom: 14px;
+  margin-bottom: 0;
 }
 
 .filter-item-checkbox {

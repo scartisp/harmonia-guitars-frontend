@@ -159,6 +159,16 @@
   border-radius: 8px;
 }
 
+.time-stepper-value {
+  min-width: 78px;
+  text-align: center;
+}
+
+.time-stepper button {
+  touch-action: manipulation;
+  user-select: none;
+}
+
 /* goal section */
 #new-schedule-goal-ul li {
   display: flex;

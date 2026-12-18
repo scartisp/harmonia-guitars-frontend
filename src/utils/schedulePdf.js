@@ -93,7 +93,7 @@ export const downloadSchedulePdf = (schedule, techniqueInfo = {}) => {
                     { style: 'bold', indent: 12 });
                 write(`Song${item.genre ? ` · ${item.genre}` : ''}`, { size: 9, color: GREY, indent: 12 });
                 for (const technique of item.techniques) {
-                    write(`- ${technique}  (practised in this song)`, { size: 10, color: GREY, indent: 30, gap: 3 });
+                    write(`- ${technique}`, { size: 10, color: GREY, indent: 30, gap: 3 });
                 }
             } else {
                 write(`${item.name}   (${formatMinutes(item.minutes)})`, { style: 'bold', indent: 12 });

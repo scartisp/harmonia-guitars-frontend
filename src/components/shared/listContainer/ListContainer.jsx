@@ -8,7 +8,7 @@ const ListContainer = ({ children, title, emptyText = 'Nothing here yet.' }) => 
     const count = Children.count(children);
 
     return (
-        <div className='list-container border-box background-indigo-deep jst-slf-center width-100 max-width-1300'>
+        <div className='list-container border-box background-indigo-deep align-self-center width-100 max-width-1300'>
             <p className="list-container-title flex jst-cnt-spc-between align-items-center margin-0">
                 <span className="list-container-heading h-font font-46px txt-cream uppercase">{title}</span>
                 {count > COLLAPSED_COUNT &&

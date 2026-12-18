@@ -15,7 +15,7 @@ export const emptySchedule = () => ({
     img: DEFAULT_SCHEDULE_IMG,
     level: 'beginner',
     focus: 'both',
-    days: ['mon', 'wed', 'fri'].map(day => ({ day, items: [] })),
+    days: [],
     goals: [],
 });
 
@@ -42,7 +42,8 @@ export const scheduleSongs = schedule => [...new Set(allItems(schedule)
 export const scheduleGenres = schedule => schedule.genres ?? [...new Set(allItems(schedule)
     .filter(item => item.kind === 'song' && item.genre).map(item => item.genre))];
 
-export const isScheduleEmpty = schedule => allItems(schedule).length === 0;
+// nothing to practise: such a schedule can't be published
+export const isScheduleEmpty = schedule => totalMinutes(schedule) === 0;
 
 export const makeSongItem = (song, minutes) => ({
     id: newId(),

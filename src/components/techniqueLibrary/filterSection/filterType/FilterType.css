@@ -1,0 +1,24 @@
+.filter-type-description {
+  margin: 0 0 12px 0;
+  /* two lines for every box, so their option lists line up */
+  min-height: calc(2 * 1.5em);
+}
+
+/* each option is 44px tall with a 2px gap between: show five */
+.filter-type-list {
+  max-height: calc(5 * 44px + 4 * 2px);
+  overflow-y: auto;
+  margin-bottom: 16px;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--brand-orange) transparent;
+}
+
+.filter-type-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.filter-type-list::-webkit-scrollbar-thumb {
+  background-color: var(--brand-orange);
+  border-radius: 3px;
+}

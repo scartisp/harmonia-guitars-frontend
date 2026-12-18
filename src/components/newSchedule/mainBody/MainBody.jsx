@@ -5,8 +5,9 @@ import { imageUrl } from '../../../config';
 import { dayCounts, dayMinutes, newId, sortDays, techniqueSubtitle } from '../../../utils/schedule';
 import { formatDate, formatMinutes } from '../../../utils/time';
 import ScheduleItemPicker from '../scheduleItemPicker/ScheduleItemPicker';
+import HoldButton from '../../shared/holdButton/HoldButton';
 
-const MINUTE_STEP = 5;
+const MIN_MINUTES = 1;
 const MAX_MINUTES = 600;
 
 const DAY_NAMES = {
@@ -14,6 +15,7 @@ const DAY_NAMES = {
 };
 
 // One row. Techniques inside a song have no time of their own: the song's time covers them.
+// onMinutes(change) adds or removes minutes.
 const ItemRow = ({ img, title, subtitle, type, minutes, nested, onMinutes, onRemove, draggable }) => {
     return (
         <div className={`scheduled-item ${nested ? 'scheduled-item-nested' : ''}`}>
@@ -27,15 +29,15 @@ const ItemRow = ({ img, title, subtitle, type, minutes, nested, onMinutes, onRem
                 <span className={`schedule-tag ${type === 'song' ? 'schedule-tag-song' : ''}`}>{nested ? 'in song' : type}</span>
                 {minutes !== undefined && (onMinutes
                     ? <div className='time-stepper'>
-                        <button type='button' className='icon-btn pointer' aria-label='practice 5 minutes longer'
-                            disabled={minutes >= MAX_MINUTES} onClick={() => onMinutes(Math.min(MAX_MINUTES, minutes + MINUTE_STEP))}>
+                        <HoldButton className='icon-btn pointer' aria-label='practise 1 minute longer (hold to keep adding)'
+                            disabled={minutes >= MAX_MINUTES} onStep={() => onMinutes(1)}>
                             <Plus color='var(--brand-cream)' size={14} />
-                        </button>
-                        <span>{formatMinutes(minutes)}</span>
-                        <button type='button' className='icon-btn pointer' aria-label='practice 5 minutes less'
-                            disabled={minutes <= MINUTE_STEP} onClick={() => onMinutes(Math.max(MINUTE_STEP, minutes - MINUTE_STEP))}>
+                        </HoldButton>
+                        <span className='time-stepper-value'>{formatMinutes(minutes)}</span>
+                        <HoldButton className='icon-btn pointer' aria-label='practise 1 minute less (hold to keep removing)'
+                            disabled={minutes <= MIN_MINUTES} onStep={() => onMinutes(-1)}>
                             <Minus color='var(--brand-orange)' size={14} />
-                        </button>
+                        </HoldButton>
                     </div>
                     : <span className='time-stepper'>{formatMinutes(minutes)}</span>)}
                 {onRemove &&
@@ -59,7 +61,9 @@ const ScheduleEntry = ({ item, techniqueInfo, editable, onChange, onRemove, drag
                 type={item.kind}
                 minutes={item.minutes}
                 draggable={editable}
-                onMinutes={editable ? minutes => onChange({ ...item, minutes }) : null}
+                onMinutes={editable
+                    ? delta => onChange({ ...item, minutes: Math.min(MAX_MINUTES, Math.max(MIN_MINUTES, item.minutes + delta)) })
+                    : null}
                 onRemove={editable ? onRemove : null}
             />
             {isSong && item.techniques.map(technique => (
@@ -203,10 +207,11 @@ const GoalSection = ({ goals, editable, onChange }) => {
  * onChange receives { days } or { goals }.
  * songs and techniques feed the add-item picker; techniqueInfo maps a technique name to its details.
  */
-const MainBody = ({ schedule, onChange, techniqueInfo = {}, songs = [], techniques = [], openAllDays = false }) => {
+const MainBody = ({ schedule, onChange, techniqueInfo = {}, songs = [], techniques = [] }) => {
     const editable = Boolean(onChange);
     const days = sortDays(schedule.days);
-    const [openDays, setOpenDays] = useState(() => openAllDays ? days.map(d => d.day) : days.slice(0, 1).map(d => d.day));
+    // every day starts collapsed
+    const [openDays, setOpenDays] = useState([]);
     const [pickerDay, setPickerDay] = useState(null);
 
     const toggleOpen = day => setOpenDays(open => open.includes(day) ? open.filter(d => d !== day) : [...open, day]);

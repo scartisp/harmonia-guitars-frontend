@@ -1,6 +1,6 @@
 import ListContainer from '../../shared/listContainer/ListContainer';
 import SongCard from '../songCard/SongCard';
-import { isSearchActive, matchesSearch } from '../../../utils/search';
+import { isSearchActive, searchItems } from '../../../utils/search';
 import { byNewest, byRating, isTopRated } from '../../../utils/ratings';
 
 const NEW_SONG_COUNT = 9;
@@ -36,7 +36,7 @@ const MainBody = ({ isLoading, loadError, songs, genres, search, updateSong, del
 
     const listProps = { updateSong, deleteSong };
     const searching = isSearchActive(search);
-    const results = searching ? songs.filter(song => matchesSearch(song, search, scopeFields, filterFields)) : [];
+    const results = searching ? searchItems(songs, search, scopeFields, filterFields) : [];
     const newest = [...songs].sort(byNewest);
 
     return wrap(<>

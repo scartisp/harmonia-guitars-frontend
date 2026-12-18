@@ -4,10 +4,13 @@ import { Check, Plus, Search } from 'lucide-react';
 import Modal from '../../shared/modal/Modal';
 import { imageUrl } from '../../../config';
 import { makeSongItem, makeTechniqueItem, techniqueSubtitle } from '../../../utils/schedule';
+import { searchItems } from '../../../utils/search';
 
 const DEFAULT_MINUTES = { songs: 15, techniques: 10 };
 
-const includesText = (values, query) => values.some(v => String(v ?? '').toLowerCase().includes(query));
+// what the picker's search looks at (typos allowed, closest matches first)
+const songFields = { all: s => [s.title, s.artist, s.genre, ...s.techniques] };
+const techniqueFields = { all: t => [t.name, ...t.types, ...t.genres] };
 
 // Search the song and technique libraries and add picks to one day
 const ScheduleItemPicker = ({ dayName, items, songs, techniques, onAdd, onClose }) => {
@@ -20,14 +23,14 @@ const ScheduleItemPicker = ({ dayName, items, songs, techniques, onAdd, onClose 
         setMinutes(DEFAULT_MINUTES[next]);
     };
 
-    const q = query.trim().toLowerCase();
     const addedSongs = new Set(items.filter(i => i.kind === 'song').map(i => i.songId));
     const addedTechniques = new Set(items.filter(i => i.kind === 'technique').map(i => i.name));
-    const validMinutes = Math.min(600, Math.max(5, Math.round(Number(minutes) || 0)));
+    const validMinutes = Math.min(600, Math.max(1, Math.round(Number(minutes) || 0)));
 
+    const search = { query, scopes: ['All'], filters: [] };
     const results = tab === 'songs'
-        ? songs.filter(s => !q || includesText([s.title, s.artist, s.genre, ...s.techniques], q))
-        : techniques.filter(t => !q || includesText([t.name, ...t.types, ...t.genres], q));
+        ? searchItems(songs, search, songFields, {})
+        : searchItems(techniques, search, techniqueFields, {});
 
     return (
         <Modal onClose={onClose} wide>
@@ -48,7 +51,7 @@ const ScheduleItemPicker = ({ dayName, items, songs, techniques, onAdd, onClose 
                     </label>
                     <label className='item-picker-minutes flex align-items-center gap-4px body-txt-font font-14px txt-cream'>
                         practise for
-                        <input type='number' min={5} max={600} step={5} value={minutes} onChange={e => setMinutes(e.target.value)} />
+                        <input type='number' min={1} max={600} step={1} value={minutes} onChange={e => setMinutes(e.target.value)} />
                         min
                     </label>
                 </div>
