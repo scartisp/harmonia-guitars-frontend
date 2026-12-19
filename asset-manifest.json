@@ -1,26 +1,30 @@
 {
   "files": {
-    "main.css": "/harmonia-guitars-frontend/static/css/main.3e623f6f.css",
-    "main.js": "/harmonia-guitars-frontend/static/js/main.5243877d.js",
+    "main.css": "/harmonia-guitars-frontend/static/css/main.713cf92c.css",
+    "main.js": "/harmonia-guitars-frontend/static/js/main.41a300d9.js",
+    "static/js/239.4994ae1d.chunk.js": "/harmonia-guitars-frontend/static/js/239.4994ae1d.chunk.js",
+    "static/js/977.88e628f1.chunk.js": "/harmonia-guitars-frontend/static/js/977.88e628f1.chunk.js",
+    "static/js/732.e91ce866.chunk.js": "/harmonia-guitars-frontend/static/js/732.e91ce866.chunk.js",
     "static/media/Hero.svg": "/harmonia-guitars-frontend/static/media/Hero.aeac8cb2e6fb69849728.svg",
     "static/media/Logo-mark.svg": "/harmonia-guitars-frontend/static/media/Logo-mark.01f355553b303ad6386d8f3b09ab8c9a.svg",
     "static/media/practice-img.png": "/harmonia-guitars-frontend/static/media/practice-img.54fb32b8176d43c2ffc1.png",
     "static/media/funk.png": "/harmonia-guitars-frontend/static/media/funk.f36ca72ed3fbf955873c.png",
     "static/media/metal.png": "/harmonia-guitars-frontend/static/media/metal.f60e75970646faad2089.png",
-    "static/media/beginner.png": "/harmonia-guitars-frontend/static/media/beginner.845262fc39007416a17e.png",
     "static/media/blues.png": "/harmonia-guitars-frontend/static/media/blues.4911c956aa5ef7e3650c.png",
     "static/media/country.png": "/harmonia-guitars-frontend/static/media/country.459c5fce6d835366b508.png",
     "static/media/jazz.png": "/harmonia-guitars-frontend/static/media/jazz.00b75de3f602f3992f2c.png",
-    "static/media/leper-img.png": "/harmonia-guitars-frontend/static/media/leper-img.c0dfc1c7d1c9bbf45f69.png",
     "static/media/rock.png": "/harmonia-guitars-frontend/static/media/rock.8a0874c5e4b67d0c963e.png",
     "static/media/guitar-outline.png": "/harmonia-guitars-frontend/static/media/guitar-outline.e070672f88805bcaf88a.png",
     "index.html": "/harmonia-guitars-frontend/index.html",
     "static/media/homepage-bottom.svg": "/harmonia-guitars-frontend/static/media/homepage-bottom.c0420f7c0e9b286a9048.svg",
-    "main.3e623f6f.css.map": "/harmonia-guitars-frontend/static/css/main.3e623f6f.css.map",
-    "main.5243877d.js.map": "/harmonia-guitars-frontend/static/js/main.5243877d.js.map"
+    "main.713cf92c.css.map": "/harmonia-guitars-frontend/static/css/main.713cf92c.css.map",
+    "main.41a300d9.js.map": "/harmonia-guitars-frontend/static/js/main.41a300d9.js.map",
+    "239.4994ae1d.chunk.js.map": "/harmonia-guitars-frontend/static/js/239.4994ae1d.chunk.js.map",
+    "977.88e628f1.chunk.js.map": "/harmonia-guitars-frontend/static/js/977.88e628f1.chunk.js.map",
+    "732.e91ce866.chunk.js.map": "/harmonia-guitars-frontend/static/js/732.e91ce866.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.3e623f6f.css",
-    "static/js/main.5243877d.js"
+    "static/css/main.713cf92c.css",
+    "static/js/main.41a300d9.js"
   ]
 }
