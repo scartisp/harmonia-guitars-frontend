@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { API_BASE_URL } from '../../config';
 import { deletePublishedCopy, freshDraft, loadDraft, saveDraft } from '../../utils/scheduleDraft';
 import { isScheduleEmpty, schedulePayload } from '../../utils/schedule';
-import { dataUrlToBlob } from '../../utils/compressImage';
+import { dataUrlToBlob } from '../../utils/dataUrl';
 
 // Published schedules are sent to the server a few seconds after the last change,
 // and right away when you leave the page or close the tab.

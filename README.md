@@ -13,7 +13,7 @@ Built with **React 19, React Router, Axios and jsPDF**. Data comes from the [Har
 - **Top songs need real reviews.** A song only counts as top with at least 3 reviews and an average of 8/10 or more. New songs start unrated (shown as `–`). The thresholds are in `src/utils/ratings.js`.
 - **Search** by song name, artist, technique or genre. "All" searches everything; the pills narrow it down. **Must include** filters (technique, genre, artist) must all match.
 - **Reviews:** rate a song 1-10 from its details dialog. The browser remembers what it already reviewed.
-- **Add, edit and delete songs.** Edits send only the fields that changed. Images are shrunk to at most 1200px JPEG before uploading.
+- **Add, edit and delete songs.** Edits send only the fields that changed. Covers are cropped to the card shape and uploaded as a 1200×760 JPEG.
 - **YouTube playback** in the card, or a YouTube search link for stock songs without a video.
 
 ### Technique library
@@ -60,7 +60,7 @@ To deploy to GitHub Pages: `npm run deploy`.
 src/pages/        one component per route (Home, SongLibrary, TechniqueLibrary, ScheduleLibrary,
                   ScheduleDetail, NewSchedule and its draft/publishing hook)
 src/components/   components grouped by page, plus shared/ (modal, search, ratings, list container, button)
-src/utils/        search, ratings, schedule helpers, PDF export, image compression, YouTube link parser
+src/utils/        search, ratings, schedule helpers, PDF export, image cropping, YouTube link parser
 src/config.js     API base URL and image URL helper
 ```
 

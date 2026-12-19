@@ -1,6 +1,5 @@
 import { API_BASE_URL, imageUrl } from "../../../../config";
 import getYoutubeId from "../../../../utils/getYoutubeId";
-import { compressFormImage } from "../../../../utils/compressImage";
 import TechniquePicker from "../../techniquePicker/TechniquePicker";
 import ImageCropper, { useImageCrop } from "../../../shared/imageCropper/ImageCropper";
 
@@ -62,7 +61,6 @@ const SongEditDialog = ({ song, updateSong, closeDialog }) => {
         setResult('updating...');
         try {
             if (cover.src) formData.set('img', await cover.getFile());
-            await compressFormImage(formData);
             const response = await fetch(`${API_BASE_URL}/api/songs/${song._id}`, { method: 'PATCH', body: formData });
             if (!response.ok) {
                 setResult(`Could not update the song: ${await response.text()}`);

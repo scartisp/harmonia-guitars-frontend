@@ -1,6 +1,5 @@
 import { API_BASE_URL } from '../../../config';
 import getYoutubeId from '../../../utils/getYoutubeId';
-import { compressFormImage } from '../../../utils/compressImage';
 import Modal from '../modal/Modal';
 import { useState } from 'react';
 
@@ -26,7 +25,6 @@ const AddItemModal = ({ closeModal, endpoint, addItem, submitLabel = 'Add', prep
                 setResult(problem);
                 return;
             }
-            await compressFormImage(formData);
             const response = await fetch(`${API_BASE_URL}/api/${endpoint}`, { method: 'POST', body: formData });
             if (!response.ok) {
                 setResult(`Could not add it: ${await response.text()}`);

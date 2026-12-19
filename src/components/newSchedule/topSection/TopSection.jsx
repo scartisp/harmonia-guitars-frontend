@@ -4,7 +4,7 @@ import { ImagePlus } from 'lucide-react';
 import { imageUrl } from '../../../config';
 import { DAYS, FOCUSES, FOCUS_LABELS, LEVELS, UNTITLED, totalMinutes } from '../../../utils/schedule';
 import { formatMinutes } from '../../../utils/time';
-import { blobToDataUrl } from '../../../utils/compressImage';
+import { blobToDataUrl } from '../../../utils/dataUrl';
 import Modal from '../../shared/modal/Modal';
 import ImageCropper, { useImageCrop } from '../../shared/imageCropper/ImageCropper';
 

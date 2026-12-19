@@ -8,6 +8,8 @@ export const CROP_ASPECT = 300 / 190;
 export const OUTPUT_WIDTH = 1200;
 export const OUTPUT_HEIGHT = Math.round(OUTPUT_WIDTH / CROP_ASPECT); // 760
 export const MAX_ZOOM = 4;
+// the crop is the only encoding an uploaded cover gets, and is uploaded as-is
+export const JPEG_QUALITY = 0.85;
 
 // scale (frame widths per image pixel) at which the image just covers the frame
 const coverScale = (w, h) => Math.max(1 / w, 1 / CROP_ASPECT / h);
@@ -69,5 +71,5 @@ export const cropToBlob = async (src, crop) => {
     ctx.drawImage(img, place.left, place.top, place.width, place.height);
 
     return new Promise((resolve, reject) =>
-        canvas.toBlob(blob => (blob ? resolve(blob) : reject(new Error('could not crop the image'))), 'image/jpeg', 0.88));
+        canvas.toBlob(blob => (blob ? resolve(blob) : reject(new Error('could not crop the image'))), 'image/jpeg', JPEG_QUALITY));
 };
