@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/harmonia-guitars-frontend/static/css/main.713cf92c.css",
-    "main.js": "/harmonia-guitars-frontend/static/js/main.41a300d9.js",
+    "main.js": "/harmonia-guitars-frontend/static/js/main.d89ce8a2.js",
     "static/js/239.4994ae1d.chunk.js": "/harmonia-guitars-frontend/static/js/239.4994ae1d.chunk.js",
     "static/js/977.88e628f1.chunk.js": "/harmonia-guitars-frontend/static/js/977.88e628f1.chunk.js",
     "static/js/732.e91ce866.chunk.js": "/harmonia-guitars-frontend/static/js/732.e91ce866.chunk.js",
@@ -18,13 +18,13 @@
     "index.html": "/harmonia-guitars-frontend/index.html",
     "static/media/homepage-bottom.svg": "/harmonia-guitars-frontend/static/media/homepage-bottom.c0420f7c0e9b286a9048.svg",
     "main.713cf92c.css.map": "/harmonia-guitars-frontend/static/css/main.713cf92c.css.map",
-    "main.41a300d9.js.map": "/harmonia-guitars-frontend/static/js/main.41a300d9.js.map",
+    "main.d89ce8a2.js.map": "/harmonia-guitars-frontend/static/js/main.d89ce8a2.js.map",
     "239.4994ae1d.chunk.js.map": "/harmonia-guitars-frontend/static/js/239.4994ae1d.chunk.js.map",
     "977.88e628f1.chunk.js.map": "/harmonia-guitars-frontend/static/js/977.88e628f1.chunk.js.map",
     "732.e91ce866.chunk.js.map": "/harmonia-guitars-frontend/static/js/732.e91ce866.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.713cf92c.css",
-    "static/js/main.41a300d9.js"
+    "static/js/main.d89ce8a2.js"
   ]
 }
