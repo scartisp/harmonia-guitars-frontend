@@ -2,6 +2,7 @@ import { API_BASE_URL, imageUrl } from "../../../../config";
 import getYoutubeId from "../../../../utils/getYoutubeId";
 import { compressFormImage } from "../../../../utils/compressImage";
 import TechniquePicker from "../../techniquePicker/TechniquePicker";
+import ImageCropper, { useImageCrop } from "../../../shared/imageCropper/ImageCropper";
 
 import { useState, useEffect } from "react";
 import axios from 'axios';
@@ -27,8 +28,7 @@ const SongEditDialog = ({ song, updateSong, closeDialog }) => {
     }, []);
 
     const [selectedTechniques, setSelectedTechniques] = useState(song.techniques);
-    const [imgSrc, setImgSrc] = useState(imageUrl(song.img));
-    const previewImg = e => setImgSrc(e.target.files[0] ? URL.createObjectURL(e.target.files[0]) : imageUrl(song.img));
+    const cover = useImageCrop();
 
     const [result, setResult] = useState('');
     const [sending, setSending] = useState(false);
@@ -44,13 +44,16 @@ const SongEditDialog = ({ song, updateSong, closeDialog }) => {
         if (!techniquesChanged) formData.delete('techniques');
         else if (selectedTechniques.length === 0) formData.append('techniques', '');
         if (formData.get('link') === '') formData.delete('link');
-        if (formData.get('img').size === 0) formData.delete('img');
 
         if (formData.has('link') && !getYoutubeId(formData.get('link'))) {
             setResult('Please enter a valid YouTube link');
             return;
         }
-        if ([...formData.keys()].length === 0) {
+        if (cover.src && !cover.crop) {
+            setResult('The new image is still loading');
+            return;
+        }
+        if (!cover.src && [...formData.keys()].length === 0) {
             setResult('Nothing changed');
             return;
         }
@@ -58,6 +61,7 @@ const SongEditDialog = ({ song, updateSong, closeDialog }) => {
         setSending(true);
         setResult('updating...');
         try {
+            if (cover.src) formData.set('img', await cover.getFile());
             await compressFormImage(formData);
             const response = await fetch(`${API_BASE_URL}/api/songs/${song._id}`, { method: 'PATCH', body: formData });
             if (!response.ok) {
@@ -98,12 +102,15 @@ const SongEditDialog = ({ song, updateSong, closeDialog }) => {
                 <input id='link' className="form-field" type="text" name="link"
                     placeholder={song.videoId ? "leave empty to keep the current video" : "youtube link"} />
             </p>
-            <p>
+            <div>
                 <label className="form-field" htmlFor="img">Image:</label>
-                <img style={{ marginBottom: '8px' }} src={imgSrc} alt={`${song.title} cover`} />
+                {cover.src
+                    ? <ImageCropper src={cover.src} crop={cover.crop} onChange={cover.setCrop} />
+                    : <img className='song-card-img-dialog' src={imageUrl(song.img)} alt={`${song.title} cover`} />}
+                {/* no name: a new image is cropped and added when the form is sent */}
                 <input id='img' className="form-field body-txt-font txt-cream" type="file" accept="image/png, image/jpeg, image/webp, image/gif"
-                    name="img" onChange={previewImg} />
-            </p>
+                    style={{ marginTop: '8px' }} onChange={e => cover.pick(e.target.files[0])} />
+            </div>
             <p><button className='form-field form-send-button pointer' type='submit' disabled={sending}>Update Song</button></p>
             <p id='form-result' className='form-field' aria-live='polite'>{result}</p>
         </form>

@@ -3,6 +3,7 @@ import SearchSection from "../../components/shared/searchSection/SearchSection";
 import MainBody from "../../components/songLibrary/mainBody/MainBody";
 import AddItemModal from "../../components/shared/addItemModal/AddItemModal";
 import TechniquePicker from '../../components/songLibrary/techniquePicker/TechniquePicker';
+import ImageCropper, { useImageCrop } from '../../components/shared/imageCropper/ImageCropper';
 import { API_BASE_URL } from '../../config';
 import { emptySearch } from '../../utils/search';
 
@@ -42,12 +43,17 @@ const SongLibrary = () => {
 
     const [showAddSongModal, setShowAddSongModal] = useState(false);
     const [selectedTechniques, setSelectedTechniques] = useState([]);
-    const [addedSongImgSrc, setAddedSongImgSrc] = useState('');
-    const previewImg = e => setAddedSongImgSrc(e.target.files[0] ? URL.createObjectURL(e.target.files[0]) : '');
+    const cover = useImageCrop();
     const toggleShowAddSongModal = () => {
         setShowAddSongModal(!showAddSongModal);
         setSelectedTechniques([]);
-        setAddedSongImgSrc('');
+        cover.pick(null);
+    };
+    // send the cropped cover instead of the original file
+    const addCroppedCover = async formData => {
+        const file = await cover.getFile();
+        if (!file) return 'The image is still loading, try again in a moment';
+        formData.set('img', file);
     };
 
     const addSong = song => setSongs(current => [song, ...current]);
@@ -68,7 +74,8 @@ const SongLibrary = () => {
             <MainBody isLoading={isLoading} loadError={loadError} songs={songs} genres={genres} search={search}
                 updateSong={updateSong} deleteSong={deleteSong} />
             {showAddSongModal &&
-                <AddItemModal closeModal={toggleShowAddSongModal} endpoint='songs' addItem={addSong} submitLabel='Add Song'>
+                <AddItemModal closeModal={toggleShowAddSongModal} endpoint='songs' addItem={addSong} submitLabel='Add Song'
+                    prepareFormData={addCroppedCover}>
                     <p>
                         <label className="form-field" htmlFor="title">Song Title:</label>
                         <input id='title' className="form-field" type="text" name="title" placeholder="song title" required />
@@ -89,12 +96,13 @@ const SongLibrary = () => {
                         <label className="form-field" htmlFor="link">Youtube Link:</label>
                         <input id='link' className="form-field" type="text" name="link" placeholder="youtube link" required />
                     </p>
-                    <p>
+                    <div>
                         <label className="form-field" htmlFor="img">Image:</label>
-                        {addedSongImgSrc && <img style={{ marginBottom: '5px' }} src={addedSongImgSrc} alt='preview of the uploaded cover' />}
+                        {cover.src && <ImageCropper src={cover.src} crop={cover.crop} onChange={cover.setCrop} />}
+                        {/* no name: the cropped image is added to the form when it's sent */}
                         <input id='img' className="form-field body-txt-font txt-cream" type="file" accept="image/png, image/jpeg, image/webp, image/gif"
-                            name="img" onChange={previewImg} required />
-                    </p>
+                            style={{ marginTop: cover.src ? '8px' : 0 }} onChange={e => cover.pick(e.target.files[0])} required />
+                    </div>
                 </AddItemModal>}
         </section>
     );

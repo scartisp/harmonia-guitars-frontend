@@ -1,0 +1,49 @@
+.image-cropper-frame {
+  width: 100%;
+  aspect-ratio: 300 / 190;
+  overflow: hidden;
+  border: 1px solid var(--brand-cream);
+  border-radius: 14px;
+  background-color: var(--brand-indigo-deep);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.image-cropper-frame:active {
+  cursor: grabbing;
+}
+
+/* the same blurred fill the saved image gets when zoomed out */
+.image-cropper-backdrop {
+  position: absolute;
+  inset: -40px;
+  width: calc(100% + 80px);
+  height: calc(100% + 80px);
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  filter: blur(14px) brightness(0.55);
+  pointer-events: none;
+}
+
+.image-cropper-image {
+  max-width: none;
+  max-height: none;
+  pointer-events: none;
+}
+
+.image-cropper-zoom input {
+  flex: 1;
+  accent-color: var(--brand-orange);
+}
+
+.image-cropper-btn {
+  font-family: var(--inter-font);
+  font-size: 13px;
+  color: var(--brand-cream);
+  background: transparent;
+  padding: 4px 10px;
+  border: 1px solid var(--brand-cream);
+  border-radius: 6px;
+}

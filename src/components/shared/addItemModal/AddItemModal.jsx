@@ -5,7 +5,9 @@ import Modal from '../modal/Modal';
 import { useState } from 'react';
 
 // Form in a modal that POSTs its fields (multipart) to /api/<endpoint>
-const AddItemModal = ({ closeModal, endpoint, addItem, submitLabel = 'Add', children }) => {
+// prepareFormData(formData) may change the fields before they're sent (e.g. add the cropped image);
+// it returns a message to show instead of sending, or nothing to go ahead
+const AddItemModal = ({ closeModal, endpoint, addItem, submitLabel = 'Add', prepareFormData, children }) => {
     const [result, setResult] = useState('');
     const [sending, setSending] = useState(false);
 
@@ -19,6 +21,11 @@ const AddItemModal = ({ closeModal, endpoint, addItem, submitLabel = 'Add', chil
         setSending(true);
         setResult('Sending...');
         try {
+            const problem = prepareFormData && await prepareFormData(formData);
+            if (problem) {
+                setResult(problem);
+                return;
+            }
             await compressFormImage(formData);
             const response = await fetch(`${API_BASE_URL}/api/${endpoint}`, { method: 'POST', body: formData });
             if (!response.ok) {

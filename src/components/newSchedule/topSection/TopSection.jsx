@@ -1,10 +1,12 @@
 import './TopSection.css'
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { ImagePlus } from 'lucide-react';
 import { imageUrl } from '../../../config';
 import { DAYS, FOCUSES, FOCUS_LABELS, LEVELS, UNTITLED, totalMinutes } from '../../../utils/schedule';
 import { formatMinutes } from '../../../utils/time';
-import { blobToDataUrl, compressImage } from '../../../utils/compressImage';
+import { blobToDataUrl } from '../../../utils/compressImage';
+import Modal from '../../shared/modal/Modal';
+import ImageCropper, { useImageCrop } from '../../shared/imageCropper/ImageCropper';
 
 // The seven days; in the editor each one toggles that practice day on or off
 const Week = ({ activeDays, onToggleDay }) => {
@@ -31,13 +33,26 @@ const Week = ({ activeDays, onToggleDay }) => {
     );
 };
 
+// Picking a new cover opens a cropper; the cropped image is kept on this device until publishing
 const Cover = ({ img, onChange }) => {
     const input = useRef(null);
-    const pick = async e => {
+    const cover = useImageCrop();
+    const [saving, setSaving] = useState(false);
+
+    const pick = e => {
         const file = e.target.files[0];
-        if (!file) return;
-        onChange(await blobToDataUrl(await compressImage(file)));
+        if (file) cover.pick(file);
         e.target.value = '';
+    };
+    const applyCrop = async () => {
+        setSaving(true);
+        try {
+            const file = await cover.getFile();
+            if (file) onChange(await blobToDataUrl(file));
+            cover.pick(null);
+        } finally {
+            setSaving(false);
+        }
     };
 
     return (
@@ -50,6 +65,18 @@ const Cover = ({ img, onChange }) => {
                 </button>
                 <input ref={input} type='file' accept='image/png, image/jpeg, image/webp, image/gif' className='display-none' onChange={pick} />
             </>}
+            {cover.src &&
+                <Modal onClose={() => cover.pick(null)}>
+                    <div className='flex flex-column gap-8px width-100'>
+                        <h2 className='h-font font-26px txt-cream uppercase margin-0'>crop your cover</h2>
+                        <ImageCropper src={cover.src} crop={cover.crop} onChange={cover.setCrop} />
+                        <div className='flex gap-8px'>
+                            <button type='button' className='form-send-button body-txt-font font-15px pointer'
+                                disabled={!cover.crop || saving} onClick={applyCrop}>use this cover</button>
+                            <button type='button' className='image-cropper-btn pointer' onClick={() => cover.pick(null)}>cancel</button>
+                        </div>
+                    </div>
+                </Modal>}
         </div>
     );
 };
